@@ -78,17 +78,18 @@ app.put('/cadastrar/:id', (req, res) => {
     });
 });
 
-app.delete('/cadastrar', (req, res) => {
+app.delete('/cadastrar/:id', (req, res) => {
+    const { id } = req.params;
 
-    const sql = 'delete * from usuarios where nome = ?';
+    const sql = 'DELETE FROM usuarios WHERE id = ?';
 
-    db.query(sql, (err, results) => {
+    db.query(sql, [id], (err, results) => {
         if (err) {
             console.error(err);
-            return res.status(500).json({ erro: "Erro ao buscar usuários" });
+            return res.status(500).json({ erro: "Erro ao excluir o usuário" });
         }
 
-        res.json(results)
+        res.json({ mensagem: 'Usuário excluído com sucesso!' });
 
     });
 });

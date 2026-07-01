@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Usuários</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:40px;
+        }
+
+        table{
+            width:100%;
+            border-collapse: collapse;
+        }
+
+        th, td{
+            border:1px solid #ccc;
+            padding:10px;
+            text-align:left;
+        }
+
+        th{
+            background:#f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Usuários</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Comentários</th>
+        </tr>
+    </thead>
+    <tbody id="tabelaUsuarios">
+
+    </tbody>
+</table>
+
+<script>
+
+async function carregarUsuarios(){
+
+    try{
+
+        const resposta = await fetch('/cadastrar');
+
+        const usuarios = await resposta.json();
+
+        const tabela = document.getElementById('tabelaUsuarios');
+
+        tabela.innerHTML = '';
+
+        usuarios.forEach(usuario => {
+
+            tabela.innerHTML += `
+                <tr>
+                    <td>${usuario.id}</td>
+                    <td>${usuario.nome}</td>
+                    <td>${usuario.email}</td>
+                    <td>${usuario.comentarios}</td>
+                </tr>
+            `;
+
+        });
+
+    }catch(erro){
+        console.error(erro);
+    }
+
+}
+
+carregarUsuarios();
+
+</script>
+
+</body>
+</html>
